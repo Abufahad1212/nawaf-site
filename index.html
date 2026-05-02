@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نواف | حساباتي</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#ffffff;
+    --card:#ffffff;
+    --text:#111;
+    --sub:#666;
+    --btn:#6b7280;
+}
+
+body.dark{
+    --bg:#0f172a;
+    --card:#1e293b;
+    --text:#fff;
+    --sub:#cbd5e1;
+    --btn:#334155;
+}
+
+body{
+    margin:0;
+    font-family:'Cairo', Arial;
+    background:var(--bg);
+    color:var(--text);
+    text-align:center;
+    transition:0.4s;
+}
+
+/* top buttons */
+.topbar{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin-top:15px;
+}
+
+.topbar button{
+    padding:8px 14px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#6b7280; /* رصاصي */
+    color:white;
+    font-family:'Cairo';
+    transition:0.3s;
+}
+
+.topbar button:hover{
+    background:#4b5563;
+}
+
+/* profile */
+.profile-img{
+    width:160px;
+    height:160px;
+    border-radius:50%;
+    margin-top:20px;
+    object-fit:cover;
+    border:4px solid #ddd;
+}
+
+/* text */
+h1{
+    margin:15px 0;
+    font-size:26px;
+}
+
+.bio{
+    font-size:16px;
+    color:var(--sub);
+    padding:0 15px;
+}
+
+/* card */
+.card{
+    width:90%;
+    max-width:400px;
+    margin:20px auto;
+    padding:20px;
+    border-radius:20px;
+    background:var(--card);
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* buttons */
+.links a{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin:12px 0;
+    padding:16px;
+    border-radius:14px;
+    color:white;
+    text-decoration:none;
+    font-size:17px;
+    font-weight:600;
+    background:var(--btn);
+    transition:0.3s;
+    overflow:hidden;
+}
+
+.links a:hover{
+    transform:scale(1.05);
+}
+
+.links a:active{
+    transform:scale(0.95);
+}
+
+/* icons */
+.app-icon{
+    position:absolute;
+    left:12px;
+    width:22px;
+}
+.small-img{
+    width:22px;
+    height:22px;
+    border-radius:50%;
+}
+
+/* footer */
+.footer{
+    margin:35px 15px;
+    font-size:15px;
+    color:var(--sub);
+    line-height:1.8;
+}
+
+/* animation */
+.card{
+    animation:up 0.8s ease;
+}
+@keyframes up{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+<button onclick="toggleTheme()">الوضع</button>
+<button onclick="shareSite()">مشاركة</button>
+</div>
+
+<img src="https://i.ibb.co/G33P8hvq/image.jpg" class="profile-img">
+
+<h1>تابعني ولك الأجر إن شاءالله</h1>
+
+<div class="bio">
+محتوى ديني هادف يذكّر وينفع بإذن الله
+</div>
+
+<div class="card">
+<div class="links">
+
+<a href="https://www.instagram.com/r.3jg?igsh=MWFubnQ5dm4yZHpiYQ==">
+<img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" class="app-icon">
+<img src="https://i.ibb.co/G33P8hvq/image.jpg" class="small-img">
+انستقرام
+</a>
+
+<a href="https://www.tiktok.com/@y10fl?_r=1&_t=ZS-961VgjLGT5u">
+<img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" class="app-icon">
+<img src="https://i.ibb.co/G33P8hvq/image.jpg" class="small-img">
+تيك توك
+</a>
+
+<a href="https://whatsapp.com/channel/0029VbC22eZGE56qdLDPyr3P">
+<img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" class="app-icon">
+<img src="https://i.ibb.co/G33P8hvq/image.jpg" class="small-img">
+قناة واتساب
+</a>
+
+<a href="https://youtube.com/@zamtc?si=Sxs6O1TrVHsuBu-S">
+<img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" class="app-icon">
+<img src="https://i.ibb.co/G33P8hvq/image.jpg" class="small-img">
+يوتيوب
+</a>
+
+</div>
+</div>
+
+<div class="footer">
+أحاول اترك أثر طيّب 🌹<br><br>
+هذه الحسابات صدقه جاريه لي ولوالدي ولمن يتابعني، ليس بقصد الاحتيال والله المستعان 🤍🌷
+</div>
+
+<script>
+// الوضع
+function toggleTheme(){
+    document.body.classList.toggle("dark");
+    localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark":"light");
+}
+
+if(localStorage.getItem("theme") === "dark"){
+    document.body.classList.add("dark");
+}
+
+// مشاركة
+function shareSite(){
+    if(navigator.share){
+        navigator.share({
+            title:"نواف",
+            text:"تابع حساباتي",
+            url:window.location.href
+        });
+    }else{
+        alert("انسخ الرابط وشاركه");
+    }
+}
+</script>
+
+</body>
+</html>
